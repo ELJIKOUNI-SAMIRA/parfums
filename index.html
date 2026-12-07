@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L·JKO | Luxury Perfumes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir: "#090607",
+            bordeaux: "#650D27",
+            gold: "#C99A4A",
+            cream: "#F6EBDD"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-noir text-cream">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-black border-b border-gold/30">
+    <nav class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+      <a href="#home" class="text-3xl font-serif tracking-widest text-gold">
+        L·JKO
+      </a>
+
+      <div class="hidden md:flex gap-7 text-sm">
+        <a href="#home" class="hover:text-gold">Accueil</a>
+        <a href="#collection" class="hover:text-gold">Collection</a>
+        <a href="#about" class="hover:text-gold">Notre histoire</a>
+        <a href="#contact" class="hover:text-gold">Contact</a>
+      </div>
+
+      <button onclick="toggleCart()"
+        class="border border-gold rounded-full px-4 py-2 hover:bg-bordeaux">
+        Panier (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden bg-black">
+    <img src="hero.jpeg"
+      alt="L·JKO — ambiance florale, boisée et ambrée"
+      class="block w-full h-auto"
+      onerror="this.style.display='none'">
+    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-5 pt-20 pb-5 md:pb-10 text-center flex flex-col items-center">
+      <p class="font-['Great_Vibes'] text-gold text-[clamp(2rem,4vw,4rem)] leading-tight drop-shadow-lg">
+        L'Art du Parfum, l'Ame du Maroc.
+      </p>
+      <p class="font-['Great_Vibes'] text-gold text-[clamp(1.5rem,3vw,3rem)] leading-tight mt-1 drop-shadow-lg">
+        Oud, Ambre &amp; Vanille — Une signature pour Elle &amp; Lui.
+      </p>
+      <a href="#collection"
+        class="inline-flex mt-3 bg-gold text-black border border-gold px-5 py-2 rounded-full font-['Great_Vibes'] text-lg md:text-xl hover:bg-cream transition">
+        Découvrir la collection →
+      </a>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection" class="max-w-7xl mx-auto px-5 py-20">
+
+    <div class="text-center mb-14">
+      <p class="text-gold uppercase tracking-[5px] text-sm">
+        Notre sélection
+      </p>
+      <h2 class="text-4xl md:text-5xl font-serif mt-4">
+        Collection L·JKO
+      </h2>
+      <p class="text-gray-400 mt-4">
+        Neuf fragrances, neuf signatures.
+      </p>
+    </div>
+
+    <!-- JavaScript displays all perfumes here -->
+    <div id="products"
+      class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-[#1D0A10] py-20">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+
+      <img src="floral-ljko.jpeg"
+        alt="Parfum floral L-JKO"
+        class="w-full h-[400px] object-cover rounded-2xl border border-gold/40"
+        onerror="this.style.display='none'">
+
+      <div>
+        <p class="text-gold uppercase tracking-[5px] text-sm">
+          Notre univers
+        </p>
+
+        <h2 class="text-4xl font-serif mt-4">
+          L'élégance dans chaque goutte
+        </h2>
+
+        <p class="text-gray-300 leading-8 mt-6">
+          L·JKO est une marque de parfumerie originale.
+          Des notes florales délicates aux accords profonds du oud
+          et de l'ambre, chaque fragrance révèle une personnalité.
+        </p>
+
+        <a href="#collection"
+          class="inline-block mt-8 bg-bordeaux border border-gold px-7 py-3 rounded-full hover:bg-gold hover:text-black">
+          Explorer notre collection →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="text-center py-20 px-5 bg-gradient-to-r from-[#210912] to-black">
+    <p class="text-gold uppercase tracking-[5px] text-sm">
+      Restons en contact
+    </p>
+
+    <h2 class="text-4xl font-serif mt-4">
+      Votre parfum vous attend
+    </h2>
+
+    <p class="text-gray-400 mt-4">
+      Contactez-nous pour toute commande.
+    </p>
+
+    <a href="https://wa.me/212600000000"
+      target="_blank"
+      class="inline-block mt-8 bg-bordeaux border border-gold px-8 py-4 rounded-full hover:bg-gold hover:text-black">
+      Commander sur WhatsApp
+    </a>
+  </section>
+
+  <!-- CART -->
+  <div id="cartPanel" class="hidden fixed inset-0 z-[60] bg-black/80">
+    <div class="ml-auto bg-[#170B10] w-full max-w-md h-full p-6 overflow-y-auto border-l border-gold/30">
+
+      <div class="flex justify-between items-center">
+        <h2 class="text-3xl font-serif text-gold">Mon panier</h2>
+        <button onclick="toggleCart()" class="text-3xl">×</button>
+      </div>
+
+      <div id="cartItems" class="mt-8"></div>
+
+      <div class="mt-8 border-t border-gold/30 pt-5 flex justify-between">
+        <span>Total :</span>
+        <strong id="cartTotal" class="text-gold">0 DH</strong>
+      </div>
+
+      <button onclick="checkout()"
+        class="w-full mt-6 bg-bordeaux p-4 rounded-full hover:bg-gold hover:text-black">
+        Commander sur WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-gold/30 py-8 px-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+      <div class="text-center md:text-left">
+        <p class="text-3xl font-serif text-gold">L·JKO</p>
+        <p class="text-gray-400 text-sm mt-2">
+          Plus qu'un parfum, une signature.
+        </p>
+      </div>
+
+      <div class="flex gap-6 text-gold">
+        <a href="#contact" class="hover:text-white">Instagram</a>
+        <a href="#contact" class="hover:text-white">Facebook</a>
+        <a href="#contact" class="hover:text-white">TikTok</a>
+      </div>
+
+      <p class="text-gray-500 text-xs">
+        © 2026 L·JKO — Tous droits réservés.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
